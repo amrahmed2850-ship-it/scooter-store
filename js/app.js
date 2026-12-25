@@ -91,6 +91,12 @@ for (const box of $$('[data-slider]')) {
   track.addEventListener('scroll', () => { const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); if (i === now || !slides[i]) return; now = i; mark(dots, b => +b.dataset.to === i); mark(swatches, b => b.dataset.swatch === slides[i].dataset.color); const d = dots[i]; if (d) d.parentElement.scrollTo({ left: d.offsetLeft - d.parentElement.offsetLeft - (d.parentElement.clientWidth - d.offsetWidth) / 2, behavior: 'smooth' }); }, { passive: true });
 }
 
+// ---------- الليلي والنهاري: أول زيارة على وضع الجهاز، وبعدها على اختيار العميل ----------
+for (const b of $$('[data-mode]')) b.addEventListener('click', () => {
+  const root = document.documentElement, dark = root.dataset.theme !== 'dark'; if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+  try { localStorage.setItem('scooter-theme', dark ? 'dark' : 'light'); } catch { }
+});
+
 // ---------- عدسة التكبير: الماوس على الصورة، أو الصباع ثابت عليها لحظة (السحب السريع بيقلّب الصور عادي) ----------
 for (const track of $$('.gallery .track')) {
   const ZOOM = 2.2, lens = Object.assign(document.createElement('div'), { className: 'lens' }); lens.setAttribute('aria-hidden', 'true'); track.closest('.gallery').append(lens);
