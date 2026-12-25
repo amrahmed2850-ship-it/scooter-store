@@ -13,7 +13,7 @@ export const setList = ids => { list = ids.slice(0, MAX); try { localStorage.cmp
 const bench = $('[data-bench]'); // جزء المقارنة في الرئيسية
 const sync = async () => {
   $$('[data-count]').forEach(b => { b.textContent = list.length; b.hidden = !list.length; });
-  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'في المقارنة' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg#i-${on ? 'check' : 'compare'}`); });
+  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'اتضاف' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg#i-${on ? 'check' : 'compare'}`); });
   if (body.matches('.compare,.model')) return; // الصفحتين دول ليهم زرار المقارنة بتاعهم
   const all = list.length ? await catalog() : [], items = list.map(id => all.find(s => s.id === id)).filter(Boolean);
   if (items.length < list.length) return setList(items.map(s => s.id)); // موديل اتشال من المعرض
@@ -89,6 +89,27 @@ for (const box of $$('[data-slider]')) {
   near.addEventListener('click', e => { const a = e.target.closest('[data-to]'), s = e.target.closest('[data-step]'); if (a) go(+a.dataset.to); else if (s) go(now + +s.dataset.step); });
   track.addEventListener('keydown', e => { const k = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (k) { e.preventDefault(); go(now + k); } });
   track.addEventListener('scroll', () => { const i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth); if (i === now || !slides[i]) return; now = i; mark(dots, b => +b.dataset.to === i); mark(swatches, b => b.dataset.swatch === slides[i].dataset.color); const d = dots[i]; if (d) d.parentElement.scrollTo({ left: d.offsetLeft - d.parentElement.offsetLeft - (d.parentElement.clientWidth - d.offsetWidth) / 2, behavior: 'smooth' }); }, { passive: true });
+}
+
+// ---------- عدسة التكبير: الماوس على الصورة، أو الصباع ثابت عليها لحظة (السحب السريع بيقلّب الصور عادي) ----------
+for (const track of $$('.gallery .track')) {
+  const ZOOM = 2.2, lens = Object.assign(document.createElement('div'), { className: 'lens' }); lens.setAttribute('aria-hidden', 'true'); track.closest('.gallery').append(lens);
+  let of, hold, on = false, start;
+  const hide = () => { clearTimeout(hold); on = false; lens.classList.remove('on'); track.classList.remove('zooming'); };
+  const show = (x, y, finger) => {
+    const inside = r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom, bike = $$('.bike', track).find(b => inside(b.getBoundingClientRect())); if (!bike) return finger || hide();
+    if (of !== bike) { of = bike; lens.replaceChildren(bike.cloneNode(true)); }
+    const r = bike.getBoundingClientRect(), d = lens.clientWidth / 2, big = lens.firstChild.style;
+    big.width = `${r.width * ZOOM}px`; big.transform = `translate(${d - (x - r.left) * ZOOM}px,${d - (y - r.top) * ZOOM}px)`;
+    lens.style.transform = `translate(${x - d}px,${finger ? Math.max(8, y - 2 * d - 28) : y - d}px)`; lens.classList.add('on'); track.classList.add('zooming');
+  };
+  track.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') show(e.clientX, e.clientY); });
+  track.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') hide(); });
+  for (const t of [track, window]) t.addEventListener('scroll', hide, { passive: true });
+  track.addEventListener('touchstart', e => { hide(); if (e.touches.length > 1) return; start = e.touches[0]; hold = setTimeout(() => { on = true; show(start.clientX, start.clientY, true); }, 180); }, { passive: true });
+  track.addEventListener('touchmove', e => { const t = e.touches[0]; if (on) { e.preventDefault(); show(t.clientX, t.clientY, true); } else if (Math.hypot(t.clientX - start.clientX, t.clientY - start.clientY) > 8) clearTimeout(hold); }, { passive: false });
+  for (const n of ['touchend', 'touchcancel']) track.addEventListener(n, hide);
+  track.addEventListener('contextmenu', e => { if (on) e.preventDefault(); });
 }
 
 // زرار البحث مايقفلش الخانة على الموبايل قبل ما الضغطة توصل

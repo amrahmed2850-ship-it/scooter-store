@@ -13,7 +13,7 @@ export const ui = R => {
   const add = (s, cls = 'add') => `<button class="${cls}" type="button" data-cmp="${s.id}" aria-pressed="false" aria-label="ضيف ${esc(s.ar)} للمقارنة">${icon('compare')}<span>قارن</span></button>`;
   const fuel = s => `<span class="fuel ${s.fuel}">${icon(s.fuel)}${FUEL[s.fuel]}</span>`;
   const meta = s => { const f = facts(s, 2).map(x => x[2]); return `${fuel(s)}${f.length ? `<span>· ${f[0]}</span>` : ''}`; };
-  const card = (s, { hidden } = {}) => `<li class="card ${s.fuel}" data-id="${s.id}" data-q="${esc(s.find ?? '')}" data-shape="${s.shape}" data-brand="${esc(s.brand)}" data-price="${s.price ?? ''}"${hidden ? ' hidden' : ''}><a href="${page(s)}"><span class="well">${bike(s.img, s.sh)}</span><h3>${s.ar}</h3></a><p class="meta">${meta(s)}</p>${price(s)}${add(s)}</li>`;
+  const card = (s, { hidden } = {}) => `<li class="card ${s.fuel}" data-id="${s.id}" data-q="${esc(s.find ?? '')}" data-shape="${s.shape}" data-brand="${esc(s.brand)}" data-price="${s.price ?? ''}"${hidden ? ' hidden' : ''}><a href="${page(s)}"><span class="well">${bike(s.img, s.sh)}</span><h3>${s.ar}</h3></a><p class="meta">${meta(s)}</p>${price(s)}<div class="acts"><a class="btn" href="${page(s)}" aria-label="تفاصيل ${esc(s.ar)}">التفاصيل</a>${add(s)}</div></li>`;
   /** سكوترين قصاد بعض: الرقم الأحسن متعلّم عليه */
   const versus = (a, b, { change } = {}) => {
     const sc = scores([a, b]), rows = Object.entries(sc).filter(([, r]) => r.v[0] && r.v[1]).slice(0, 4), cap = s => s.fuel === 'petrol' ? s.cc : s.watt, unit = { 'الموتور': a.fuel === 'petrol' ? 'سي سي' : 'وات', 'السعر': 'جنيه', 'القوة': 'حصان', 'السرعة القصوى': 'كم/س', 'المدى بالشحنة': 'كم', 'الوزن': 'كيلو', 'تانك البنزين': 'لتر', 'أقصى حمولة': 'كيلو', 'استهلاك البنزين': 'لتر/100 كم' };
