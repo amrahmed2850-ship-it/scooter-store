@@ -13,7 +13,7 @@ export const setList = ids => { list = ids.slice(0, MAX); try { localStorage.cmp
 const bench = $('[data-bench]'); // جزء المقارنة في الرئيسية
 const sync = async () => {
   $$('[data-count]').forEach(b => { b.textContent = list.length; b.hidden = !list.length; });
-  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'اتضاف' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg?2#i-${on ? 'check' : 'compare'}`); });
+  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'اتضاف' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg?3#i-${on ? 'check' : 'compare'}`); });
   if (body.matches('.compare,.model')) return; // الصفحتين دول ليهم زرار المقارنة بتاعهم
   const all = list.length ? await catalog() : [], items = list.map(id => all.find(s => s.id === id)).filter(Boolean);
   if (items.length < list.length) return setList(items.map(s => s.id)); // موديل اتشال من المعرض
