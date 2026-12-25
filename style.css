@@ -2,7 +2,7 @@
 @font-face{font-family:"Noto Sans Arabic";src:url(fonts/noto-sans-arabic.woff2) format("woff2");font-weight:400 900;font-stretch:75% 100%;font-display:swap}
 :root{
   --ink:#15171b; --soft:#565d67; --line:#dcdfe4; --mist:#f1f2f4; --paper:#fff; --mark:#ffe27a;
-  --electric:#17745f; --petrol:#ad2b36; --wa:#11743f; --wa-fill:#11743f; --electric-text:var(--electric); --petrol-text:var(--petrol);
+  --electric:#17745f; --petrol:#ad2b36; --wa:#11743f; --wa-fill:#0e8443; --electric-text:var(--electric); --petrol-text:var(--petrol);
   /* dark = الحبر على الأصفر والأبيض، ثابت في الوضعين. deep = الهيدر والفوتر. pick = الاختيار المتعلّم. plate = اللي ورا صور السكوترات */
   --dark:#15171b; --deep:#15171b; --pick:#15171b; --surface:#fff; --mist2:#e3e5e9; --rim:#b0b6bf; --pan-ink:#363b44; --tint:7%; --wedge:14%;
   --plate:#f3f4f6; --plate2:#dfe2e7; --plate3:#fff; --on-plate:#4b525b;
@@ -47,10 +47,15 @@ a.btn:not(:has(>.i))::before{transform:translateX(calc(-100% + 68px)) skewX(20de
 a.btn:not(:has(>.i))::after{content:"";position:absolute;left:14px;top:calc(50% - 10px);width:20px;height:20px;background:var(--tip,currentColor);-webkit-mask:var(--arrow);mask:var(--arrow);transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s}
 .btn.line,.add{--bg:var(--surface);--fg:var(--ink);--bd:var(--rim);--pan:var(--mist2)}
 .btn.light{--bg:#fff;--fg:var(--ink);--pan:var(--ink);--on:#fff;--tip:#fff}
-.btn.wa{--bg:var(--wa-fill);--fg:#fff;--pan:#0b5a2f}
-/* الأصفر معناه «مقارنة» */
-.add,.btn[data-cmp],.btn[data-versus]{--pan:var(--mark);--on:var(--dark)}.btn[data-full]{--pan:var(--mark);--on:var(--dark)}.btn[data-full]>.i{color:var(--dark)}
-[data-cmp][aria-pressed=true]{--bg:var(--mark);--bd:var(--dark);--fg:var(--dark)}
+.btn.wa{--bg:var(--wa-fill);--fg:#fff}
+/* زراير المقارنة (أصفر) والواتساب (أخضر): الأيقونة جوه دايرة جنب الكلمة */
+:is(.add,.btn[data-cmp],.btn[data-versus],.btn[data-full],.btn.wa){gap:9px;padding:6px 14px;transition:background .18s,color .18s,border-color .18s,transform .14s cubic-bezier(.23,1,.32,1)}
+:is(.add,.btn[data-cmp],.btn[data-versus],.btn[data-full],.btn.wa):is(*)::before,:is(.add,.btn[data-cmp],.btn[data-versus],.btn[data-full],.btn.wa):is(*)::after{display:none}
+:is(.add,.btn[data-cmp],.btn[data-versus],.btn[data-full],.btn.wa)>.i{box-sizing:border-box;width:32px;height:32px;margin:0;padding:6px;border-radius:50%;background:var(--chip);color:var(--sign);transition:background .18s,color .18s}
+:is(.add,.btn[data-cmp],.btn[data-versus]){--bd:#efcb4c;--on:var(--dark);--chip:var(--mark);--sign:var(--dark)}
+.btn[data-full],[data-cmp][aria-pressed=true]{--bg:var(--mark);--fg:var(--dark);--on:var(--dark);--bd:#efcb4c;--chip:var(--dark);--sign:var(--mark)}
+.btn.wa{--chip:#fff;--sign:var(--wa-fill)}
+@media (hover:hover){:is(.add,.btn[data-cmp],.btn[data-versus]):hover{--bg:var(--mark);--chip:var(--dark);--sign:var(--mark)}.btn[data-full]:hover,[data-cmp][aria-pressed=true]:hover{--bg:#ffd34d}.btn.wa:hover{--bg:#0a6b36}}
 @media (hover:hover) and (pointer:fine){
   :is(.btn,.add):hover{color:var(--on)}:is(.btn.line,.add):hover{border-color:var(--ink)}
   :is(.btn,.add):has(>.i):hover::before,a.btn:not(:has(>.i)):hover::before{transform:skewX(20deg)}
@@ -77,10 +82,11 @@ a.btn:not(:has(>.i))::after{content:"";position:absolute;left:14px;top:calc(50% 
 .find:focus-within .hints:not(:empty){display:block}
 .hints a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:66px;padding:5px 10px;border-radius:10px;line-height:1.4}.hints a:hover,.hints a:focus-visible{background:var(--mist);outline:0}.hints a:focus-visible{box-shadow:inset 0 0 0 2px var(--ink)}
 .hints img{width:72px;height:52px;object-fit:contain}.hints b{display:block}.hints small{display:flex;gap:8px;color:var(--soft);font-size:13.5px}.hints small .i{width:16px;height:16px}.hints bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hints em{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}.hints .none{padding:16px 12px}
-.cmp{display:flex;align-items:center;gap:8px;min-height:46px;padding-inline:18px;border-radius:10px;background:var(--mark);color:var(--dark);font-weight:700;transition:background .15s,transform .12s}
+.cmp{display:flex;align-items:center;gap:8px;min-height:46px;padding-inline:9px 16px;border-radius:10px;background:var(--mark);color:var(--dark);font-weight:700;transition:background .15s,transform .12s}
+:is(.cmp,.vs-link)>.i{box-sizing:border-box;width:30px;height:30px;padding:5.5px;border-radius:50%;background:var(--dark);color:var(--mark)}.menu nav .vs-link .i{color:var(--mark)}
 .cmp:hover,.cmp[aria-current]{background:#ffd74f}.cmp:active{transform:scale(.97)}
 .cmp b,.vs-link b{min-width:24px;height:24px;border-radius:7px;background:var(--dark);color:var(--mark);display:grid;place-items:center;font-size:15px;line-height:1}
-.top .btn{min-height:44px;padding-inline:10px;background:none;border-color:transparent;color:#fff}.top .btn>.i{color:#4fd08a}.top .btn>.i{padding:0;margin:0}.top .btn::before,.top .btn::after{display:none}.top .btn:hover{background:rgb(255 255 255/.14);color:#fff}
+.top .btn{min-height:46px;padding-inline:9px 16px;white-space:nowrap}
 .cmp,.burger{flex:none}.burger{display:grid;margin-inline-start:-10px;width:44px;height:44px;place-items:center}.burger .i{width:26px;height:26px}
 
 /* القايمة: بتفتح من اليمين للشمال */
@@ -185,7 +191,7 @@ a.btn:not(:has(>.i))::after{content:"";position:absolute;left:14px;top:calc(50% 
 .row,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.6vw,36px) clamp(12px,1.6vw,22px)}
 /* الكارت: الخلفية المايلة ورا السكوتر بلون وقوده. الكارت كله بيفتح صفحته */
 .card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .16s,box-shadow .2s}
-.card>:not(a){margin-inline:14px}.card>a::after{content:"";position:absolute;inset:0;z-index:1}.acts{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.acts>*{flex:1 1 108px}.acts>a.btn{min-height:46px;padding-inline:8px 42px}.acts>a.btn::before{transform:translateX(calc(-100% + 60px)) skewX(20deg)}.acts>a.btn::after{left:9px}
+.card>:not(a){margin-inline:14px}.card>a::after{content:"";position:absolute;inset:0;z-index:1}.acts{margin-top:auto;position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.acts>*{flex:1 1 108px}.acts>a.btn{min-height:46px;padding-inline:8px 42px}.acts>a.btn::before{transform:translateX(calc(-100% + 60px)) skewX(20deg)}.acts>a.btn::after{left:9px}
 .card>a:focus-visible{outline:0}.card:has(>a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 @media (hover:hover){.card:hover{border-color:var(--fuel);box-shadow:0 18px 30px -24px rgb(16 20 26/.55)}}
 .card .well{position:relative;isolation:isolate;aspect-ratio:7/5.4;padding:5% 6%;border-radius:0;background:var(--plate)!important}
@@ -333,7 +339,7 @@ body:has(.tray) .foot{padding-bottom:120px}
 @media (max-width:1100px){.bench{grid-template-columns:minmax(0,1fr) auto}.tell{grid-column:1/-1}.bench p{max-width:none}.bench ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:920px){
   :root{--top:60px}
-  .top .btn{display:none}.burger{margin-inline-start:-10px}.top .wrap{gap:6px}.brand{font-size:21px;gap:10px}.brand .logo{width:38px;height:38px;padding:7px;border-radius:10px}.cmp{min-height:44px;padding-inline:13px}
+  .top .btn{display:none}.burger{margin-inline-start:-10px}.top .wrap{gap:6px}.brand{font-size:21px;gap:10px}.brand .logo{width:38px;height:38px;padding:7px;border-radius:10px}.cmp{min-height:44px;padding-inline:7px 13px}
   .hero{--dip:34px}.stage{--w:min(82vw,440px,46svh);padding-top:12px;padding-bottom:calc(var(--dip) + 16px)}.stage h1{font-size:clamp(22px,6.9vw,44px)}
   .podium{margin-top:2px;grid-template-columns:46px minmax(0,1fr) 46px;gap:0;align-items:start;width:min(100%,440px)}.signs{grid-area:1/1/2/-1}.nav{grid-area:1/1;z-index:1;width:46px;height:46px}.nav[data-go="1"]{grid-area:1/3}
   .sign{flex-wrap:wrap;align-content:start;align-items:baseline;gap:0 12px}.sign div{display:contents}.sign div span:not(.fuel){display:none}.sign h2,.sign .go{flex:0 0 100%;text-align:center}.sign h2{line-height:46px}.sign .price b{font-size:24px}.sign .price .ask{font-size:20px}.sign .price small{display:inline;margin-inline-start:8px}.sign .go{margin-top:8px}.sign .btn{flex:1 1 auto;white-space:nowrap}
@@ -381,7 +387,7 @@ body:has(.tray) .foot{padding-bottom:120px}
   .picker{margin:auto 0 0;width:100%;height:88svh;border-radius:18px 18px 0 0}
   .tray{bottom:0;width:100%;border-radius:16px 16px 0 0;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));gap:10px}.tray li{width:58px;height:46px}.tray li img{width:50px;height:38px}.tray p{font-size:14px}.tray .btn{min-height:48px}
 }
-@media (max-width:380px){.bench [data-slot]{font-size:14px}.brand{font-size:19px}.cmp{padding-inline:8px;gap:6px}.top .wrap{gap:2px}}
+@media (max-width:380px){.bench [data-slot]{font-size:14px}.brand{font-size:19px}.cmp{padding-inline:6px 9px;gap:6px}.top .wrap{gap:2px}}
 @media (max-width:340px){.cmp .i{display:none}}
 @media (min-width:641px){.sheet{position:fixed;inset:auto;width:min(440px,94vw);border-radius:16px;box-shadow:0 20px 50px -12px rgb(16 20 26/.35),0 0 0 1px var(--line)}}
 @media (prefers-reduced-motion:reduce){:is(.btn,.add)::before,:is(.btn,.add)::after,.tiles a::before,.tiles .bike{transition:none!important}.menu,.menu:popover-open,.menu::backdrop,.lineup li{transition:none}}
@@ -390,7 +396,7 @@ body:has(.tray) .foot{padding-bottom:120px}
   .tray,.toast{animation:up .22s cubic-bezier(.2,.8,.3,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}
   .sheet,.picker{transition:opacity .18s,translate .22s cubic-bezier(.2,.8,.3,1)}@starting-style{.sheet:popover-open,.picker[open]{opacity:0;translate:0 24px}}
 }
-@media (max-width:400px){.sign .go{gap:8px}.sign a.btn:not(:has(>.i)){padding-inline:12px 48px}.sign .btn:has(>.i),.dock .btn:has(>.i){gap:4px;padding-inline:0 4px}.sign .btn>.i,.dock .btn>.i{width:20px;height:20px;padding-inline:10px}.dock .price b{font-size:17px}.dock .price{white-space:nowrap}}
+@media (max-width:400px){.sign .go{gap:8px}.sign a.btn:not(:has(>.i)){padding-inline:12px 48px}.sign .btn:has(>.i),.dock .btn:has(>.i){gap:6px;padding-inline:8px}.sign .btn>.i,.dock .btn>.i{width:28px;height:28px;padding:5px}.dock .price b{font-size:17px}.dock .price{white-space:nowrap}}
 /* الشاشات الضيقة: السعر جنب الاسم، والسطر التاني كله للاسم الإنجليزي */
 @media (max-width:920px){.hints a{column-gap:10px;row-gap:0;padding-inline:8px}.hints a span:not(.fuel){display:contents}.hints img{grid-row:1/3}.hints b{align-self:end}.hints em{grid-area:1/3;align-self:end}.hints small{grid-area:2/2/3/4;align-self:start;min-width:0}}
 .tip+.go{margin-top:16px}
@@ -410,11 +416,15 @@ body:has(.tray) .foot{padding-bottom:120px}
 [data-theme=dark] .colors i{box-shadow:inset 0 0 0 1px rgb(255 255 255/.34)}
 [data-theme=dark] .tiles a{color:#fff}
 [data-theme=dark] :is(.arrow,.pick .x,.nav){color:var(--dark)}
-:is(.add,.btn[data-cmp],.btn[data-versus])>.i{color:var(--dark)}
-/* زرار الوضع */
-.mode{display:flex;align-items:center;gap:12px;min-height:52px;margin:8px 8px 12px;padding-inline:12px;border-radius:12px;font-size:19px;font-weight:700;transition:background .15s,color .15s}.mode:is(:active,:focus-visible){background:var(--pick);color:#fff}
-.top .mode{flex:none;justify-content:center;width:44px;min-height:44px;margin:0;padding:0}.top .mode .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (hover:hover){.mode:hover{background:var(--pick);color:#fff}.top .mode:hover{background:#fff;color:var(--dark)}}
-[data-theme=dark] .to-dark,:root:not([data-theme=dark]) .to-light{display:none}.mode span{display:flex;align-items:center;gap:12px}
-@media (max-width:559px){.top .mode{display:none}}
-@media (max-width:430px){.dock .btn:has(>.i):not(:hover)::before{transform:translateX(calc(100% - 60px)) skewX(20deg)}}
+/* واتساب عايم على الموبايل والتابلت. صفحة السكوتر فيها شريطها، وشريط المقارنة بياخد مكانه */
+.wa-float{display:none;position:fixed;z-index:15;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;place-items:center;border-radius:50%;background:var(--wa-fill);color:#fff;border:2px solid #fff;box-shadow:0 8px 22px -6px rgb(0 0 0/.55);transition:transform .14s cubic-bezier(.23,1,.32,1)}.wa-float:active{transform:scale(.95)}.wa-float .i{width:32px;height:32px}
+@media (max-width:920px){body:not(.model,:has(.tray)) .wa-float{display:grid}.foot .fine{padding-left:92px}}
+/* سلايدر الوضع: يمين نهاري، شمال ليلي */
+.mode{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:8px 8px 12px;padding-inline:12px;border-radius:12px;font-size:19px;font-weight:700}
+.rail{--knob:#fff;position:relative;flex:none;display:flex;width:72px;height:36px;padding:3px;border-radius:99px;background:var(--mist2);transition:background .2s}
+.rail::before{content:"";position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;background:var(--knob);box-shadow:0 1px 4px rgb(0 0 0/.35);transition:transform .24s cubic-bezier(.23,1,.32,1)}[data-theme=dark] .rail::before{transform:translateX(-36px)}
+.rail .i{position:relative;box-sizing:border-box;width:30px;height:30px;padding:6px;transition:color .2s}.rail .i:last-child{margin-inline-start:6px}:root:not([data-theme=dark]) .rail .i:first-child,[data-theme=dark] .rail .i:last-child{color:var(--dark)}
+.top .mode{flex:none;min-height:44px;margin:0;padding:0;border-radius:99px}.top .mode .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .rail{background:rgb(255 255 255/.18)}
+@media (hover:hover){.mode:hover .rail{background:var(--rim)}.top .mode:hover .rail{background:rgb(255 255 255/.34)}}
+@media (max-width:699px){.top .mode{display:none}}
+@media (prefers-reduced-motion:reduce){.rail::before{transition:none}}

@@ -92,8 +92,9 @@ for (const box of $$('[data-slider]')) {
 }
 
 // ---------- الليلي والنهاري: أول زيارة على وضع الجهاز، وبعدها على اختيار العميل ----------
-for (const b of $$('[data-mode]')) b.addEventListener('click', () => {
-  const root = document.documentElement, dark = root.dataset.theme !== 'dark'; if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+const modes = $$('[data-mode]'), marked = () => modes.forEach(b => b.setAttribute('aria-checked', document.documentElement.dataset.theme === 'dark')); marked();
+for (const b of modes) b.addEventListener('click', () => {
+  const root = document.documentElement, dark = root.dataset.theme !== 'dark'; if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme; marked();
   try { localStorage.setItem('scooter-theme', dark ? 'dark' : 'light'); } catch { }
 });
 
