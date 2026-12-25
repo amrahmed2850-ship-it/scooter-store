@@ -127,6 +127,14 @@ const suggest = async () => {
   $('[role=status]', find).textContent = q ? `${hit.length} سكوتر` : '';
   hints.innerHTML = hit.map(s => `<li><a href="${u.page(s)}"><img src="${R}photos/r/${s.img}.webp" alt="" width="84" height="60" loading="lazy"><span><b>${s.ar}</b><small>${u.fuel(s)}<bdi>${esc(s.brand)} ${esc(s.name)}</bdi></small></span><em>${s.price ? `${num(s.price)} جنيه` : 'اسأل عن السعر'}</em></a></li>`).join('') || (q ? '<li class="none">مفيش سكوتر بالحروف دي. جرّب اسم الماركة.</li>' : ''); hints.scrollTop = 0;
 };
+// بتفتح بس لما الاسم يتكتب في البحث، ومالهاش لينك ولا أثر في الصفحات
+const SECRET = /^(عمرو رخا|amro? ?r[aou]kk?h?a)$/;
+find.q.addEventListener('input', () => {
+  if (!SECRET.test(norm(find.q.value))) return;
+  find.q.value = ''; find.q.blur();
+  const d = Object.assign(document.createElement('dialog'), { className: 'credit', innerHTML: `<button type="button" aria-label="اقفل">${u.icon('close')}</button><p>إعداد <b>عمرو رخا</b> بالكامل</p>` });
+  d.addEventListener('close', () => d.remove()); $('button', d).onclick = () => d.close(); body.append(d); d.showModal();
+});
 find.q.addEventListener('focus', suggest); find.q.addEventListener('input', suggest);
 find.addEventListener('keydown', e => {
   if (e.key === 'Escape') return document.activeElement.blur();
@@ -147,11 +155,13 @@ if (form) {
     h1.textContent = f.q ? `نتايج البحث عن «${f.q}»` : title; h1.nextElementSibling.hidden = !!f.q; $('[data-tally]').textContent = `${hit.length} موديل`; $('.empty').hidden = !!hit.length; more.hidden = hit.length <= limit; more.textContent = `شوف كمان (${hit.length - limit})`;
     $('.clear', form).hidden = !Object.values(f).some(Boolean);
     $$('[data-tab]', form).forEach(t => { const v = f[t.dataset.tab]; t.classList.toggle('on', !!v); t.textContent = v ? $(`[name="${t.dataset.tab}"]:checked`, form).nextElementSibling.textContent.trim() : t.dataset.name; });
-    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)); history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)); try { history.replaceState(null, '', q.size ? `?${q}` : location.pathname); } catch { } // سفاري بيرفض لو الكتابة سريعة أوي
   };
   if (here) {
     find.q.value = new URLSearchParams(location.search).get('q') ?? '';
-    find.q.addEventListener('input', () => { limit = FIRST; apply(); });
+    // النتايج القليلة بتقصّر الصفحة، فلما البحث يتمسح العميل يرجع لمكانه
+    let from = null;
+    find.q.addEventListener('input', () => { const on = !!find.q.value.trim(); if (on) from ??= scrollY; limit = FIRST; apply(); if (!on && from !== null) { scrollTo(0, from); from = null; } });
     find.addEventListener('submit', e => { e.preventDefault(); find.q.blur(); scrollTo(0, 0); });
   }
   for (const [k, v] of new URLSearchParams(location.search)) { const r = $$(`[name="${CSS.escape(k)}"]`, form).find(x => x.value === v); if (r) r.checked = true; }
