@@ -5,7 +5,7 @@ export const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 export const dist = (i, now, n) => { const d = (i - now + n) % n; return d > n / 2 ? d - n : d; };
 export const spot = d => { const a = Math.min(Math.abs(d), 3); return `--x:${-Math.sign(d) * [0, .76, 1.21, 1.5][a]};--y:${[0, -.075, -.12, -.12][a]};--s:${[1, .66, .43, .3][a]};--o:${a > 2 ? '0;pointer-events:none' : 1};z-index:${5 - a}`; };
 export const ui = R => {
-  const icon = n => `<svg class="i" aria-hidden="true"><use href="${R}icons.svg#i-${n}"/></svg>`;
+  const icon = n => `<svg class="i" aria-hidden="true"><use href="${R}icons.svg?2#i-${n}"/></svg>`;
   /** صورة السكوتر وضلها. shade = مكان العجل على الأرض، وبيتحسب في البناء */
   const bike = (photo, shade, { size = 't', alt = '', eager } = {}) => { const [w, h] = size === 'h' ? [1000, 714] : [560, 400]; return `<span class="bike" style="${shade}"><img src="${R}photos/${size}/${photo}.webp" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high" decoding="sync"' : ' loading="lazy" decoding="async"'}></span>`; };
   const price = s => `<p class="price">${s.price ? `<b>${num(s.price)}</b> جنيه` : `<b class="ask">${NOPRICE}</b>`}<small>${s.price ? priceWord(s) : '&nbsp;'}</small></p>`;

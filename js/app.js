@@ -13,7 +13,7 @@ export const setList = ids => { list = ids.slice(0, MAX); try { localStorage.cmp
 const bench = $('[data-bench]'); // جزء المقارنة في الرئيسية
 const sync = async () => {
   $$('[data-count]').forEach(b => { b.textContent = list.length; b.hidden = !list.length; });
-  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'اتضاف' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg#i-${on ? 'check' : 'compare'}`); });
+  $$('[data-cmp]').forEach(b => { const on = list.includes(b.dataset.cmp); b.setAttribute('aria-pressed', on); $('span', b).textContent = on ? 'اتضاف' : 'قارن'; $('use', b).setAttribute('href', `${R}icons.svg?2#i-${on ? 'check' : 'compare'}`); });
   if (body.matches('.compare,.model')) return; // الصفحتين دول ليهم زرار المقارنة بتاعهم
   const all = list.length ? await catalog() : [], items = list.map(id => all.find(s => s.id === id)).filter(Boolean);
   if (items.length < list.length) return setList(items.map(s => s.id)); // موديل اتشال من المعرض
@@ -39,7 +39,7 @@ export const choose = async ({ title, first = [], skip = [] } = {}) => {
 document.addEventListener('click', async e => {
   const t = q => e.target.closest(q); let b;
   if ((b = t('[data-demo]'))) { e.preventDefault(); toast(b.dataset.demo); }
-  else if ((b = t('[data-cmp]'))) { const id = b.dataset.cmp; if (list.includes(id)) setList(list.filter(x => x !== id)); else if (list.length === MAX) toast('المقارنة لحد 3 سكوترات. شيل واحد الأول.'); else setList([...list, id]); }
+  else if ((b = t('[data-cmp]'))) { b.dataset.fresh = ''; const id = b.dataset.cmp; if (list.includes(id)) setList(list.filter(x => x !== id)); else if (list.length === MAX) toast('المقارنة لحد 3 سكوترات. شيل واحد الأول.'); else setList([...list, id]); }
   else if ((b = t('[data-drop]'))) { const here = b.closest('[data-bench]'); await setList(list.filter(x => x !== b.dataset.drop)); if (here) $('[data-slot]', here).focus({ preventScroll: true }); }
   else if ((b = t('[data-slot],[data-start]')) && !(b.matches('a') && list.length > 1)) { // جزء المقارنة: خانة بتختار سكوتر، والزرار بيكمّل لحد اتنين
     e.preventDefault(); const all = await catalog(), { PAIRS } = await import('./catalog.js');
@@ -163,3 +163,5 @@ if (form) {
   apply();
 }
 sync(); addEventListener('storage', e => { if (e.key === 'cmp') { list = JSON.parse(e.newValue ?? '[]'); sync(); } });
+// «شيله» تظهر بعد ما الماوس يخرج من الزرار ويرجع، مش لحظة الإضافة
+addEventListener('pointerout', e => { const b = e.target.closest?.('[data-fresh]'); if (b && !b.contains(e.relatedTarget)) delete b.dataset.fresh; });
