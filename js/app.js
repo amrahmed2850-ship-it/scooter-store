@@ -115,6 +115,8 @@ for (const track of $$('.gallery .track')) {
   for (const t of [track, window]) t.addEventListener('scroll', hide, { passive: true });
   track.addEventListener('touchstart', e => { hide(); if (e.touches.length > 1) return; start = e.touches[0]; hold = setTimeout(() => { on = true; show(start.clientX, start.clientY, true); }, 180); }, { passive: true });
   track.addEventListener('touchmove', e => { const t = e.touches[0]; if (on) { e.preventDefault(); show(t.clientX, t.clientY, true); } else if (Math.hypot(t.clientX - start.clientX, t.clientY - start.clientY) > 8) clearTimeout(hold); }, { passive: false });
+  // اللي بيدوس دوسة سريعة مستني تكبير: الشريط بيتهز ويفكّره إنها ضغطة مطوّلة
+  track.addEventListener('touchend', e => { const t = e.changedTouches[0]; if (!on && start && Math.hypot(t.clientX - start.clientX, t.clientY - start.clientY) < 8) $('.hold', track.parentElement).animate({ scale: [1, 1.09, 1, 1.09, 1] }, 600); });
   for (const n of ['touchend', 'touchcancel']) track.addEventListener(n, hide);
   track.addEventListener('contextmenu', e => { if (on) e.preventDefault(); });
 }
